@@ -6,7 +6,7 @@
 @font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
 
 :root{
-  color-scheme:dark;
+  color-scheme:dark light;
   --ground:#040810;
   --panel-top:rgba(9,16,30,.92);
   --panel-bottom:rgba(5,10,20,.92);
@@ -155,16 +155,63 @@ p{margin:0}
 .note{padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--gold-deep);background:rgba(9,16,30,.7);color:var(--ink-dim)}
 .fine{font-size:12.5px;color:var(--ink-faint);margin-top:28px;max-width:760px}
 
+/* ---------- light: follows the visitor's OS setting (A-061 R1225). Same look, light ground; text colors
+   keep at least 4.5:1 contrast on the light panels. ---------- */
+@media (prefers-color-scheme:light){
+  :root{
+    color-scheme:light;
+    --ground:#f3f5f9;
+    --panel-top:rgba(255,255,255,.94);
+    --panel-bottom:rgba(246,248,252,.94);
+    --line:rgba(40,72,150,.32);
+    --line-strong:rgba(36,86,186,.7);
+    --line-soft:rgba(40,72,150,.14);
+    --ink:#0c1626;
+    --ink-dim:#33465e;
+    --ink-faint:#55687e;
+    --cyan:#1b5aa0;
+    --blue:#2f6fd6;
+    --gold:#8f4f00;
+    --gold-deep:#a35700;
+    --ok:#1d7346;
+    --on-gold:#fff;
+    --texture:rgba(40,72,150,.05);
+  }
+  body{background:
+    radial-gradient(ellipse 70% 45% at 70% 0%,rgba(64,128,232,.12),transparent 70%),
+    radial-gradient(ellipse 45% 30% at 15% 8%,rgba(255,160,64,.08),transparent 70%),
+    linear-gradient(var(--texture) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,var(--texture) 1px,transparent 1px) 0 0/48px 48px,
+    var(--ground)}
+  ::selection{background:rgba(255,160,64,.3);color:var(--ink)}
+  .skip{background:var(--gold-deep)}
+  .site-head{background:rgba(243,245,249,.86)}
+  .btn{background:rgba(255,255,255,.78)}
+  .btn.gold{background:rgba(255,160,64,.14);text-shadow:none}
+  .btn.gold:hover{background:rgba(255,160,64,.26);color:var(--ink)}
+  .plan .price{text-shadow:none}
+  .card.quiet{background:rgba(255,255,255,.6)}
+  .band{background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(236,241,249,.96))}
+  .note{background:rgba(255,255,255,.75)}
+  .hero-mark{box-shadow:0 0 0 6px var(--ground),0 0 0 7px var(--line-soft),0 30px 80px -30px rgba(255,160,64,.3),0 0 120px -40px rgba(64,128,232,.35)}
+  .shot{box-shadow:0 30px 80px -40px rgba(64,128,232,.35)}
+  .card:has(a.stretch):hover,.plan:hover{box-shadow:0 22px 40px -24px rgba(64,128,232,.35)}
+}
+
 /* ---------- phones ---------- */
 @media (max-width:820px){
   .hero .wrap{grid-template-columns:1fr;padding-top:34px;gap:28px}
   .hero-mark{order:-1;width:min(62%,260px)}
   .band{padding:22px}
+  .site-head .wrap{flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:10px}
+  .site-nav{width:100%}
+  .site-nav a{flex:1;text-align:center}
 }
 @media (max-width:520px){
   body{font-size:15px}
   .brand span{letter-spacing:.14em;font-size:11.5px}
-  .site-nav a{padding:9px 9px;letter-spacing:.14em}
+  .site-nav{flex-wrap:wrap}
+  .site-nav a{padding:9px 4px;letter-spacing:.1em}
   .btn{width:100%}
 }
 /* ---------- 3D mount slot (assets/site.js; V2 X-13). Every page's hero section is a host: a scene named
