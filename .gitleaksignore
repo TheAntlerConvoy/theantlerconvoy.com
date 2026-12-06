@@ -1,0 +1,3 @@
+# Known false positives of the repo health secret scan (gitleaks), one fingerprint a line.
+# The fx3d runtime's localStorage key name "fx3d.ambient" (ambientKey), not a secret (alerts #1093, Nov 29).
+docs/assets/site.js:generic-api-key:32
