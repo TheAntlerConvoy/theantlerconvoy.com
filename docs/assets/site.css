@@ -210,7 +210,8 @@ p{margin:0}
 @media (max-width:520px){
   body{font-size:15px}
   .brand span{letter-spacing:.14em;font-size:11.5px}
-  .site-nav a{flex:1;text-align:center;padding:9px 4px;letter-spacing:.1em}
+  .site-nav{flex-wrap:wrap}
+  .site-nav a{padding:9px 4px;letter-spacing:.1em}
   .btn{width:100%}
 }
 /* ---------- 3D mount slot (assets/site.js; V2 X-13). Every page's hero section is a host: a scene named
