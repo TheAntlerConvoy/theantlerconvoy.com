@@ -36,6 +36,43 @@
     if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
   }
 
+  // A phone can't install a desktop browser extension, so on one the "Add to" buttons become "Send this to my
+  // computer", plus the Chrome Web Store's own "Add to Desktop" (research note R1809). iPads report a Mac.
+  const ua = navigator.userAgent;
+  const handheld = /Android|iPhone|iPad|iPod|Mobi/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const chrome = handheld && document.querySelector('.actions a.btn[href*="chromewebstore.google.com"]');
+  const edge = handheld && document.querySelector('.actions a.btn[href*="microsoftedge.microsoft.com/addons"]');
+  if (chrome || edge) {
+    const actions = (chrome || edge).closest(".actions");
+    const link = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
+    const send = document.createElement("button");
+    send.type = "button";
+    send.className = "btn gold";
+    send.textContent = "Send this to my computer";
+    send.setAttribute("data-hover", "");
+    const hint = document.createElement("p");
+    hint.className = "muted phone-hint";
+    hint.setAttribute("role", "status");
+    hint.textContent = chrome
+      ? "Extensions install on a computer. Send yourself this page, or, if your phone's Chrome is signed in, open the store and tap Add to Desktop."
+      : "Extensions install on a computer. Send yourself this page and open it there.";
+    const copy = () => Promise.resolve()
+      .then(() => navigator.clipboard.writeText(link))
+      .then(() => { hint.textContent = "Link copied. Paste it into an email or message to yourself, then open it on your computer."; })
+      .catch(() => { hint.textContent = `Open this on your computer: ${link}`; });
+    send.addEventListener("click", () => {
+      if (!navigator.share) return copy();
+      navigator.share({ title: document.title, url: link }).catch((e) => { if (e.name !== "AbortError") copy(); });
+    });
+    if (chrome) {
+      chrome.classList.remove("gold");
+      chrome.textContent = "Add to Desktop in the Chrome Store";
+    }
+    if (edge) edge.remove();
+    actions.prepend(send);
+    actions.after(hint);
+  }
+
   // Rising into view, a little after one another within each row.
   if (RM || !("IntersectionObserver" in window)) return;
   const items = [...document.querySelectorAll(".hero-text > *, .hero-mark, .section-head, .card, .value, .plan, .band, .shot, .two > *, .prose > *, .page-head .wrap > *")];

@@ -80,6 +80,8 @@ p{margin:0}
 /* ---------- buttons and status ---------- */
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:0;font:500 12px var(--display);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);color:var(--cyan);background:rgba(8,14,27,.7);transition:border-color .15s,background .15s,color .15s}
+button.btn{cursor:pointer}
+.phone-hint{font-size:.9em;margin:10px 0 0;overflow-wrap:anywhere}
 .btn:hover{border-color:var(--cyan);color:var(--ink)}
 .btn.gold{background:rgba(255,160,64,.12);border-color:var(--gold-deep);color:var(--gold);text-shadow:0 0 6px rgba(255,160,64,.45);box-shadow:0 0 18px -8px var(--gold-deep)}
 .btn.gold:hover{background:rgba(255,160,64,.22);border-color:var(--gold);color:#fff}
