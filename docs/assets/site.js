@@ -41,8 +41,9 @@
   const ua = navigator.userAgent;
   const handheld = /Android|iPhone|iPad|iPod|Mobi/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const chrome = handheld && document.querySelector('.actions a.btn[href*="chromewebstore.google.com"]');
-  if (chrome) {
-    const actions = chrome.closest(".actions");
+  const edge = handheld && document.querySelector('.actions a.btn[href*="microsoftedge.microsoft.com/addons"]');
+  if (chrome || edge) {
+    const actions = (chrome || edge).closest(".actions");
     const link = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
     const send = document.createElement("button");
     send.type = "button";
@@ -52,7 +53,9 @@
     const hint = document.createElement("p");
     hint.className = "muted phone-hint";
     hint.setAttribute("role", "status");
-    hint.textContent = "Extensions install on a computer. Send yourself this page, or, if your phone's Chrome is signed in, open the store and tap Add to Desktop.";
+    hint.textContent = chrome
+      ? "Extensions install on a computer. Send yourself this page, or, if your phone's Chrome is signed in, open the store and tap Add to Desktop."
+      : "Extensions install on a computer. Send yourself this page and open it there.";
     const copy = () => Promise.resolve()
       .then(() => navigator.clipboard.writeText(link))
       .then(() => { hint.textContent = "Link copied. Paste it into an email or message to yourself, then open it on your computer."; })
@@ -61,9 +64,10 @@
       if (!navigator.share) return copy();
       navigator.share({ title: document.title, url: link }).catch((e) => { if (e.name !== "AbortError") copy(); });
     });
-    chrome.classList.remove("gold");
-    chrome.textContent = "Add to Desktop in the Chrome Store";
-    const edge = actions.querySelector('a.btn[href*="microsoftedge.microsoft.com/addons"]');
+    if (chrome) {
+      chrome.classList.remove("gold");
+      chrome.textContent = "Add to Desktop in the Chrome Store";
+    }
     if (edge) edge.remove();
     actions.prepend(send);
     actions.after(hint);
