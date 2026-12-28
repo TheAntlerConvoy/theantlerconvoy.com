@@ -17,6 +17,7 @@
 <meta property="og:description" content="eBay sold prices, your profit and a deal score, right on Facebook Marketplace listings.">
 <meta property="og:url" content="https://theantlerconvoy.com/flipcomp/">
 <meta property="og:image" content="https://theantlerconvoy.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FlipComp", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome, Microsoft Edge", "url": "https://theantlerconvoy.com/flipcomp/", "description": "eBay sold price checker for Facebook Marketplace: see what items like it sold for on eBay, your profit after fees and a deal score.", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro monthly", "price": "7.99", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "7.99", "priceCurrency": "USD", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "Pro yearly", "price": "59.99", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "59.99", "priceCurrency": "USD", "billingDuration": "P1Y"}}], "publisher": {"@type": "Organization", "name": "The Antler Convoy", "url": "https://theantlerconvoy.com/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +43,7 @@
     <div class="wrap">
       <p class="crumb"><a href="/#ventures">Ventures</a></p>
       <p class="eyebrow">Browser extension for Chrome and Edge</p>
-      <h1 id="title">FlipComp</h1>
+      <h1 id="title">FlipComp: eBay sold price checker for Facebook Marketplace</h1>
       <p class="lead">See what a Facebook Marketplace item sells for on eBay, right on the listing: the median sold price, your profit after fees, and a Great, Good or Pass score.</p>
       <span class="status live">Live on the Chrome Web Store and Microsoft Edge Add-ons</span>
       <div class="actions">
@@ -76,11 +77,54 @@
         </div>
         <div>
           <h3>Honest comps</h3>
-          <p>It leaves out partial matches, sales marked for parts, best-offer sales where eBay hides the price paid, and prices far from the rest. Every fee, shipping cost and deal threshold can be changed in Settings.</p>
+          <p>It leaves out partial matches, sales marked for parts and prices far from the rest. Best-offer sales, where the price shown may not be what was paid, are left out too when at least 5 other sales remain. Every fee, shipping cost and deal threshold can be changed in Settings.</p>
         </div>
         <div>
           <h3>Private</h3>
           <p>It only reads Marketplace listing pages, never profiles or messages. eBay pages load in your own browser, and there are no ads, no tracking and no selling of data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="hand-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Without an extension</p>
+        <h2 id="hand-title">How to check eBay sold prices by hand</h2>
+      </div>
+      <ol>
+        <li>Sign in to your eBay account, then search eBay.com for the item by brand and model.</li>
+        <li>In the search filters, turn on the sold items filter.</li>
+        <li>Skip anything that isn't the same item: parts, broken ones, bundles. If a sale says "Best offer accepted", the price shown may not be what was paid.</li>
+        <li>Take the middle price of what's left, then subtract eBay's fees, shipping and what you'd pay the seller. That's your likely profit.</li>
+      </ol>
+      <p>FlipComp looks up sold prices from the Marketplace listing and works out your profit after eBay fees and shipping. It doesn't catch every bundle or lot, so check the sales it links to.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Before you install</h2>
+      </div>
+      <div class="two">
+        <div>
+          <h3>Is it free?</h3>
+          <p>Yes, for 3 lookups a day. Pro costs $7.99 a month or $59.99 a year, and you can try it free for 7 days with no card.</p>
+        </div>
+        <div>
+          <h3>Why sign in to eBay?</h3>
+          <p>FlipComp needs you signed in to a free eBay account in the same browser, so it can read the sold listings.</p>
+        </div>
+        <div>
+          <h3>Does it work on a phone?</h3>
+          <p>It's made for Chrome and Microsoft Edge on a computer.</p>
+        </div>
+        <div>
+          <h3>Which eBay does it use?</h3>
+          <p>Sold prices come from eBay.com (United States).</p>
         </div>
       </div>
     </div>
@@ -98,6 +142,7 @@
           <ul>
             <li>3 lookups a day, resetting at midnight Eastern time</li>
             <li>Reopening a listing you already checked that day doesn't use another lookup</li>
+            <li>Try Pro free for 7 days: no card needed, once per email</li>
           </ul>
         </div>
         <div class="plan pro">
